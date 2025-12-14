@@ -48,7 +48,7 @@
       "idx": 6,
       "version": "7",
       "when": 1765634917519,
-      "tag": "0006_create_app_settings",
+      "tag": "0006_intialize_app_settings",
       "breakpoints": true
     }
   ]
