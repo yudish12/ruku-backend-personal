@@ -7,6 +7,7 @@ import logger from "../utils/logger.js"
 // Create a connection pool
 const pool = new Pool({
     connectionString: config.DATABASE_URL,
+    ssl: true,
 })
 
 // Create Drizzle instance

@@ -6,6 +6,7 @@ const { Client } = pkg
 async function enablePgTrgm() {
     const client = new Client({
         connectionString: process.env.DATABASE_URL,
+        ssl: true,
     })
 
     try {

@@ -9,7 +9,7 @@ import globalErrorHandler from "./middlewares/error.middleware.js"
 import { requestLogger } from "./middlewares/logger.middleware.js"
 import {
     apiLimiter,
-    authLimiter,
+
     helmetConfig,
     hppProtection,
     xssProtection,
@@ -46,9 +46,9 @@ app.get("/health", (req, res) => {
 
 // Apply stricter rate limiting to auth routes
 app.use(`${API_PREFIXES.V1}/aladhan`, ROUTES.ALADHAN_ROUTER)
-app.use(`${API_PREFIXES.V1}/users`, authLimiter, ROUTES.USER_AUTH_ROUTER)
-app.use(`${API_PREFIXES.V1}/streaks`, authLimiter, ROUTES.STREAKS_ROUTER)
-app.use(`${API_PREFIXES.V1}/app-settings`, authLimiter, ROUTES.APP_SETTINGS_ROUTER)
+app.use(`${API_PREFIXES.V1}/users`, ROUTES.USER_AUTH_ROUTER)
+app.use(`${API_PREFIXES.V1}/streaks`, ROUTES.STREAKS_ROUTER)
+app.use(`${API_PREFIXES.V1}/app-settings`, ROUTES.APP_SETTINGS_ROUTER)
 
 // 404 handler for unmatched routes (must be before error handler)
 app.use((req, res, next) => {

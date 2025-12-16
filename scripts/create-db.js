@@ -23,6 +23,7 @@ const createDatabase = async () => {
 
     const client = new Client({
         connectionString: adminUrl,
+        ssl: true,
     })
 
     try {
